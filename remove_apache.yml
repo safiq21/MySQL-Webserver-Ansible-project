@@ -1,0 +1,17 @@
+---
+- name: Remove Apache2 Web Server
+  hosts: local
+  become: yes
+  tasks:
+    - name: Stop Apache2 service
+      service:
+        name: apache2
+        state: stopped
+        enabled: no
+
+    - name: Uninstall Apache2
+      apt:
+        name: apache2
+        state: absent
+        purge: yes
+        autoremove: yes

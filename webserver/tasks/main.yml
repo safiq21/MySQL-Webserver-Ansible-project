@@ -1,0 +1,6 @@
+- name: Copy nginx config from template
+  template:
+    src: my_web.j2              # 👈 use your filename
+    dest: /etc/nginx/sites-available/default
+  notify: Restart nginx
+

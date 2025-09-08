@@ -1,0 +1,24 @@
+---
+- name: Basic Setup with Ansible
+  hosts: localhost
+  become: yes
+  tasks:
+
+    - name: Install tree package
+      apt:
+        name: tree
+        state: present
+        update_cache: yes
+
+    - name: Create a directory
+      file:
+        path: /home/safiq/testdir
+        state: directory
+        mode: '0755'
+
+    - name: Create a file with content
+      copy:
+        dest: /home/safiq/testdir/sample.txt
+        content: "Hello, Safiq! This file was created by Ansible.\n"
+        mode: '0644'
+

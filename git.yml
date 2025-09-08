@@ -1,0 +1,21 @@
+---
+- name: Setup development environment on localhost
+  hosts: local
+  become: yes
+  tasks:
+    - name: Ensure git is installed
+      apt:
+        name: git
+        state: present
+        update_cache: yes
+
+    - name: Create a test directory
+      file:
+        path: /home/safiq/testdir
+        state: directory
+        mode: '0755'
+
+    - name: Create a sample file with content
+      copy:
+        dest: /home/safiq/testdir/readme.txt
+        content: "Hello Safiq, Ansible has created this file for you!"
